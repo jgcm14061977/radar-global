@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADAR GLOBAL | Buscador de convocatorias</title>
+<style>
+:root {
+  --navy:#142b49;
+  --blue:#2463a6;
+  --bg:#f3f6fa;
+  --text:#243247;
+  --muted:#718096;
+  --border:#e1e7ef;
+  --green:#16845b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:22px 5%;
+}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}
+.brand span{color:#70c4f0}
+header p{margin:7px 0 0;color:#d6e3f2;font-size:14px}
+.container{max-width:1250px;margin:30px auto;padding:0 20px}
+.welcome{
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:22px;margin-bottom:22px;
+}
+.welcome h1{font-size:23px;margin:0 0 8px}
+.welcome p{color:var(--muted);margin:0}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin:20px 0;
+}
+.stat{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;padding:17px;
+}
+.stat strong{display:block;font-size:25px;color:var(--blue)}
+.stat small{color:var(--muted)}
+.layout{
+  display:grid;grid-template-columns:260px 1fr;gap:20px;
+}
+.filters,.results{
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+}
+h2{font-size:17px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input,select{
+  width:100%;padding:11px;border:1px solid var(--border);
+  border-radius:7px;background:white;font-size:14px;
+}
+.searchbar{margin-bottom:17px}
+.searchbar input{padding:14px}
+.toolbar{
+  display:flex;justify-content:space-between;
+  gap:10px;align-items:center;margin-bottom:16px;
+}
+.toolbar span{font-size:13px;color:var(--muted)}
+.opportunity{
+  border:1px solid var(--border);border-radius:10px;
+  padding:18px;margin-bottom:14px;
+}
+.tag{
+  display:inline-block;background:#e8f2fc;color:#205b91;
+  border-radius:20px;padding:5px 9px;font-size:11px;
+  margin-bottom:10px;
+}
+.opportunity h3{font-size:17px;margin:0 0 9px}
+.meta{font-size:13px;color:var(--muted);line-height:1.8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+button{
+  border:0;border-radius:7px;padding:10px 13px;
+  cursor:pointer;font-weight:bold;font-size:12px;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#edf2f7;color:var(--navy)}
+.notice{font-size:12px;color:var(--muted);margin-top:18px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .toolbar{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RADAR <span>GLOBAL</span></div>
+  <p>Inteligencia para identificar oportunidades de financiación.</p>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <h1>Radar de convocatorias</h1>
+    <p>Identifica oportunidades de financiación para proyectos, empresas y organizaciones.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong id="total">0</strong><small>Oportunidades visibles</small></div>
+    <div class="stat"><strong>Colombia</strong><small>País de referencia</small></div>
+    <div class="stat"><strong>Beta</strong><small>Versión inicial</small></div>
+  </section>
+
+  <section class="layout">
+    <aside class="filters">
+      <h2>Filtros de búsqueda</h2>
+      <label for="country">País</label>
+      <select id="country">
+        <option value="">Todos los países</option>
+        <option>Colombia</option>
+        <option>Internacional</option>
+      </select>
+
+      <label for="theme">Tema</label>
+      <select id="theme">
+        <option value="">Todos los temas</option>
+        <option>Agroalimentario</option>
+        <option>Café</option>
+        <option>Cacao</option>
+        <option>Agua y saneamiento</option>
+        <option>Medio ambiente</option>
+        <option>Turismo</option>
+        <option>Innovación</option>
+        <option>Desarrollo comunitario</option>
+      </select>
+
+      <label for="type">Tipo de postulante</label>
+      <select id="type">
+        <option value="">Todos</option>
+        <option>Persona natural</option>
+        <option>Empresa</option>
+        <option>Fundación</option>
+        <option>Asociación</option>
+        <option>Entidad pública</option>
+      </select>
+
+      <label for="status">Estado</label>
+      <select id="status">
+        <option value="">Todos</option>
+        <option>Abierta</option>
+        <option>Próxima</option>
+      </select>
+
+      <button class="secondary" id="clear" style="width:100%;margin-top:20px">
+        Limpiar filtros
+      </button>
+    </aside>
+
+    <section class="results">
+      <div class="searchbar">
+        <input id="search" placeholder="Buscar por nombre, financiador o palabra clave...">
+      </div>
+      <div class="toolbar">
+        <strong>Resultados de búsqueda</strong>
+        <span id="count">0 resultados</span>
+      </div>
+      <div id="list"></div>
+      <p class="notice">
+        Datos de demostración. Estas oportunidades no son convocatorias verificadas
+        ni deben utilizarse para postular. La información real se incorporará
+        posteriormente con fuentes oficiales y evidencias.
+      </p>
+    </section>
+  </section>
+</main>
+
+<footer>RADAR GLOBAL · Prototipo de investigación y búsqueda de convocatorias</footer>
+
+<script>
+const opportunities = [
+ {
+  title:"Programa de fortalecimiento agropecuario rural",
+  funder:"Fondo de desarrollo territorial",
+  country:"Colombia",
+  theme:"Agroalimentario",
+  type:"Asociación",
+  status:"Abierta",
+  amount:"Por verificar",
+  deadline:"Por verificar"
+ },
+ {
+  title:"Innovación y transformación de cadenas productivas",
+  funder:"Programa de cooperación internacional",
+  country:"Internacional",
+  theme:"Innovación",
+  type:"Empresa",
+  status:"Abierta",
+  amount:"Por verificar",
+  deadline:"Por verificar"
+ },
+ {
+  title:"Gestión comunitaria del agua y saneamiento rural",
+  funder:"Fondo de sostenibilidad",
+  country:"Colombia",
+  theme:"Agua y saneamiento",
+  type:"Fundación",
+  status:"Próxima",
+  amount:"Por verificar",
+  deadline:"Por verificar"
+ },
+ {
+  title:"Desarrollo sostenible del café y cacao",
+  funder:"Programa agroindustrial",
+  country:"Colombia",
+  theme:"Café",
+  type:"Asociación",
+  status:"Abierta",
+  amount:"Por verificar",
+  deadline:"Por verificar"
+ },
+ {
+  title:"Turismo rural y desarrollo comunitario",
+  funder:"Fondo de desarrollo regional",
+  country:"Colombia",
+  theme:"Turismo",
+  type:"Persona natural",
+  status:"Abierta",
+  amount:"Por verificar",
+  deadline:"Por verificar"
+ }
+];
+
+const $ = id => document.getElementById(id);
+
+function render(){
+ const q=$("search").value.toLowerCase().trim();
+ const country=$("country").value;
+ const theme=$("theme").value;
+ const type=$("type").value;
+ const status=$("status").value;
+
+ const filtered=opportunities.filter(o=>
+  (!q || (o.title+" "+o.funder+" "+o.theme).toLowerCase().includes(q)) &&
+  (!country || o.country===country) &&
+  (!theme || o.theme===theme) &&
+  (!type || o.type===type) &&
+  (!status || o.status===status)
+ );
+
+ $("total").textContent=filtered.length;
+ $("count").textContent=filtered.length+" resultados";
+ $("list").innerHTML=filtered.length ? filtered.map(o=>`
+  <article class="opportunity">
+   <span class="tag">${o.theme}</span>
+   <h3>${o.title}</h3>
+   <div class="meta">
+    <strong>Financiador:</strong> ${o.funder}<br>
+    <strong>País:</strong> ${o.country}<br>
+    <strong>Postulante:</strong> ${o.type}<br>
+    <strong>Estado:</strong> ${o.status}<br>
+    <strong>Monto:</strong> ${o.amount}<br>
+    <strong>Cierre:</strong> ${o.deadline}
+   </div>
+   <div class="actions">
+    <button class="primary" onclick="alert('Ficha de demostración. Aún no hay una fuente oficial asociada.')">Ver ficha</button>
+    <button class="secondary" onclick="alert('Esta función estará disponible en una próxima versión.')">Me interesa</button>
+   </div>
+  </article>
+ `).join(""):`<div class="empty">No se encontraron resultados con esos filtros.</div>`;
+}
+
+["search","country","theme","type","status"].forEach(id=>{
+ $(id).addEventListener(id==="search"?"input":"change",render);
+});
+
+$("clear").addEventListener("click",()=>{
+ ["search","country","theme","type","status"].forEach(id=>$(id).value="");
+ render();
+});
+
+render();
+</script>
+</body>
+</html>
